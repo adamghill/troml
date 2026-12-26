@@ -8,6 +8,9 @@ on:
 jobs:
   pytest:
     runs-on: ubuntu-latest
+    env:
+      # Overrides .python-version, which uv would use for every job
+      UV_PYTHON: ${{ matrix.python-version }}
     strategy:
       matrix:
         python-version:
