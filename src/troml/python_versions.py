@@ -1,4 +1,4 @@
-from datetime import date, datetime, timezone
+from datetime import UTC, date, datetime
 
 from packaging.version import Version
 from typeguard import typechecked
@@ -16,7 +16,7 @@ PYTHON_RELEASE_DATES = {
 def is_python_released(version: str, today: date | None = None) -> bool:
     """Whether a Python version is released. Versions newer than the known release dates are considered unreleased."""
 
-    today = today or datetime.now(tz=timezone.utc).date()
+    today = today or datetime.now(tz=UTC).date()
 
     if release_date := PYTHON_RELEASE_DATES.get(version):
         return release_date <= today
