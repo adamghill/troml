@@ -20,9 +20,10 @@ def get_path(path: Path | None = None) -> Path:
 
 
 @typechecked
-def get_pyproject_data(path: Path) -> dict[str, Any]:
+def get_pyproject_data(path: Path, is_verbose: bool = True) -> dict[str, Any]:
     pyproject_path = path / "pyproject.toml"
 
-    typer.secho(f"Loading data from '{pyproject_path.parent}'", fg=typer.colors.BLUE)
+    if is_verbose:
+        typer.secho(f"Loading data from '{pyproject_path.parent}'", fg=typer.colors.BLUE)
 
     return dict(parse(pyproject_path.read_bytes()))
