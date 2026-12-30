@@ -37,9 +37,9 @@ Install `troml` to the Python user install directory. More details [in the pip d
 
 ### path
 
-`troml` optionally accepts a path as the first argument. Defaults to `.` for the current directory.
+Each command optionally accepts a path as the first argument. Defaults to `.` for the current directory.
 
-`uvx troml /path/to/pypyproject.toml`
+`uvx troml suggest /path/to/pyproject.toml`
 
 ### suggest
 
@@ -105,7 +105,7 @@ In a happy coincidence, "trommel" in Dutch means "drum".
 
 ### Run from source
 
-`uv run troml [PATH-TO-PYPROJECT-TOML]`
+`uv run troml suggest [PATH-TO-PYPROJECT-TOML]`
 
 ### Commands
 
