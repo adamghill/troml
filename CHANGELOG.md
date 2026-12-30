@@ -2,6 +2,8 @@
 
 - Add `pre-commit` hook.
 - Fix unreleased Python versions being suggested.
+- Fix versions excluded by an upper limit being suggested, e.g. 3.14 for `<3.14`.
+- Fix error for wildcard versions, e.g. `!=3.12.*`.
 - Fix `check` and `suggest` to accept the path of a `pyproject.toml` file, not only its directory.
 - Check argument types at runtime with `typeguard`.
 - Fix incorrect examples in the readme.

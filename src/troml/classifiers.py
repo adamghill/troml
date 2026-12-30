@@ -163,12 +163,17 @@ class DependencyClassifier(Classifier):
         This ensures things similar to:
         - `Python>=3.9.7` requirement includes "Programming Language :: Python :: 3.9"
         - `Django>=5.1.1` requirement includes "Framework :: Django :: 5.1"
+
+        Upper limits and exclusions are skipped because they do not mean the version is supported, e.g. `Python<3.14`.
         """
 
         specifier_versions = set()
 
         for specifier in requirement.specifier:
-            version = version_parse(specifier.version)
+            if specifier.operator in ("<", "<=", "!="):
+                continue
+
+            version = version_parse(specifier.version.removesuffix(".*"))
             major_minor_version = f"{version.major}.{version.minor}"
 
             if major_minor_version not in specifier_versions:
