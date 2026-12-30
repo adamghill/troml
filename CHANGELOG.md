@@ -3,6 +3,9 @@
 - `check` and `suggest` report outdated classifiers, e.g. Python 3.8 with `requires-python = ">=3.13"`. This can make `check` fail for packages that passed before.
 - `check` and `suggest` report invalid classifiers.
 - Add `--prune` option to `suggest --fix` to remove outdated classifiers.
+- Find `py.typed` inside of the package, not only next to `pyproject.toml`.
+- Don't suggest `Programming Language :: Python` or major versions, e.g. `Framework :: Django :: 6`, when there are more specific classifiers.
+- Don't suggest versions of a dependency without a minimum version.
 
 # 0.5.0
 

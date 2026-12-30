@@ -1,7 +1,7 @@
 - id: troml
   name: troml
-  description: Check for missing classifiers in pyproject.toml.
+  description: Check for missing, outdated, or invalid classifiers in pyproject.toml.
   entry: troml check
   language: python
-  files: ^(pyproject\.toml|py\.typed)$
+  files: ^pyproject\.toml$|(^|/)py\.typed$
   pass_filenames: false

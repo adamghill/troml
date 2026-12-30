@@ -1,3 +1,4 @@
+import re
 from dataclasses import dataclass
 from difflib import get_close_matches
 from pathlib import Path
@@ -82,6 +83,20 @@ def get_outdated_classifiers(classifiers: list[str], data: dict) -> list[str]:
     return outdated
 
 
+VERSION_PATTERN = re.compile(r" :: \d+(\.\d+)*$")
+VERSIONED_CLASSIFIERS = {VERSION_PATTERN.sub("", c) for c in all_classifiers if VERSION_PATTERN.search(c)}
+
+
+@typechecked
+def is_unknown_version(classifier: str) -> bool:
+    """Whether only the version of a classifier is unknown, e.g. "Framework :: Django :: 99.0".
+
+    It is probably newer than the installed list of classifiers, so it cannot be called invalid.
+    """
+
+    return bool(VERSION_PATTERN.search(classifier)) and VERSION_PATTERN.sub("", classifier) in VERSIONED_CLASSIFIERS
+
+
 @typechecked
 def get_invalid_classifiers(classifiers: list[str]) -> list[str]:
     """Get classifiers that do not exist."""
@@ -91,6 +106,9 @@ def get_invalid_classifiers(classifiers: list[str]) -> list[str]:
     for classifier in classifiers:
         # PyPI rejects every "Private" classifier, so they are used on purpose to prevent an upload
         if classifier in all_classifiers or classifier.startswith("Private ::"):
+            continue
+
+        if is_unknown_version(classifier):
             continue
 
         message = f" - Invalid classifier: {classifier}"
