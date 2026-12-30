@@ -7,6 +7,7 @@ from typeguard import typechecked
 from troml.classifiers import get_suggested_classifiers
 from troml.loader import get_path
 
+
 @typechecked
 def check(path: Annotated[Path, typer.Argument(help="The path of the pyproject.toml.")] = Path(".")) -> None:
     """Check if there are suggested classifiers for a library."""

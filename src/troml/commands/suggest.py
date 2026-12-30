@@ -9,6 +9,7 @@ from troml.loader import get_path
 from troml.utils import echo_classifiers
 from troml.writer import write
 
+
 @typechecked
 def suggest(
     path: Annotated[Path, typer.Argument(help="The path of the pyproject.toml.")] = Path("."),
