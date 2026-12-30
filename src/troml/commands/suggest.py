@@ -9,12 +9,8 @@ from troml.loader import get_path
 from troml.utils import echo_classifiers
 from troml.writer import write
 
-app = typer.Typer()
-
-
-@app.command(name="suggest")
 @typechecked
-def command(
+def suggest(
     path: Annotated[Path, typer.Argument(help="The path of the pyproject.toml.")] = Path("."),
     fix: Annotated[bool, typer.Option(help="Automatically update classifiers.")] = False,  # noqa: FBT002
     multiline: Annotated[bool, typer.Option(help="Make classifiers multiline.")] = True,  # noqa: FBT002
