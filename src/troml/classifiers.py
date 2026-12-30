@@ -1,37 +1,13 @@
-import re
-from copy import copy
 from dataclasses import dataclass
 from pathlib import Path
 
 import typer
 from packaging.requirements import Requirement
-from packaging.version import parse as version_parse
 from trove_classifiers import classifiers as trove_classifiers
 from typeguard import typechecked
 
-from troml.loader import get_pyproject_data
 from troml.python_versions import is_python_released
-
-
-@typechecked
-def get_suggested_classifiers(path: Path) -> tuple[list[str], list[str]]:
-    """Get suggested classifiers for a library."""
-
-    data = get_pyproject_data(path)
-
-    project = data.get("project", {})
-    classifiers = project.get("classifiers", [])
-
-    suggested_classifiers = set(copy(classifiers))
-
-    TypingTypedClassifier(suggested_classifiers).handle(path=path)
-    LicenseClassifier(suggested_classifiers).handle(project=project)
-    PythonClassifier(suggested_classifiers).handle(project=project)
-    DependenciesClassifier(suggested_classifiers).handle(data=data)
-
-    sorted_suggested_classifiers = sorted(suggested_classifiers)
-
-    return (classifiers, sorted_suggested_classifiers)
+from troml.requirements import is_version_supported, match_classifier
 
 
 @dataclass
@@ -128,26 +104,26 @@ class DependencyClassifier(Classifier):
     @typechecked
     def handle(self, dependency: str) -> None:
         requirement = Requirement(dependency)
-        specifier_versions = self.get_specifier_versions(requirement=requirement)
-
-        requirement_name = requirement.name.replace("-", " ").replace("_", " ")
-
-        dependency_pattern = rf"^(Framework|Programming Language) :: {requirement_name}( :: (?P<version>\d+(\.\d+)?))?$"
         new_classifiers: set = set()
 
         for classifier in trove_classifiers:
-            if match := re.match(dependency_pattern, classifier, re.IGNORECASE):
-                potential_classifier = match.string
-                version = match.groupdict().get("version")
+            match = match_classifier(requirement, classifier)
 
-                if version and not requirement.specifier.contains(version) and version not in specifier_versions:
+            if match is None or classifier in self.classifiers:
+                continue
+
+            if version := match["version"]:
+                # Only suggest a major version, e.g. "Python :: 3", if the first release of it is supported
+                if "." not in version and not requirement.specifier.contains(version):
                     continue
 
-                if version and requirement.name.lower() == "python" and not is_python_released(version):
+                if not is_version_supported(requirement.specifier, version):
                     continue
 
-                if potential_classifier and potential_classifier not in (self.classifiers | new_classifiers):
-                    new_classifiers.add(potential_classifier)
+                if requirement.name.lower() == "python" and not is_python_released(version):
+                    continue
+
+            new_classifiers.add(classifier)
 
         self.classifiers.update(new_classifiers)
 
@@ -155,28 +131,3 @@ class DependencyClassifier(Classifier):
             typer.secho(f" - Add {len(new_classifiers)} classifiers for {requirement}", fg=typer.colors.GREEN)
         elif len(new_classifiers) == 1:
             typer.secho(f" - Add classifier for {requirement}", fg=typer.colors.GREEN)
-
-    @typechecked
-    def get_specifier_versions(self, requirement: Requirement) -> set[str]:
-        """Get the major.minor versions in requirement specifier for potential inclusion in classifiers.
-
-        This ensures things similar to:
-        - `Python>=3.9.7` requirement includes "Programming Language :: Python :: 3.9"
-        - `Django>=5.1.1` requirement includes "Framework :: Django :: 5.1"
-
-        Upper limits and exclusions are skipped because they do not mean the version is supported, e.g. `Python<3.14`.
-        """
-
-        specifier_versions = set()
-
-        for specifier in requirement.specifier:
-            if specifier.operator in ("<", "<=", "!="):
-                continue
-
-            version = version_parse(specifier.version.removesuffix(".*"))
-            major_minor_version = f"{version.major}.{version.minor}"
-
-            if major_minor_version not in specifier_versions:
-                specifier_versions.add(major_minor_version)
-
-        return specifier_versions

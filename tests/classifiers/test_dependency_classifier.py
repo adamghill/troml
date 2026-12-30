@@ -1,4 +1,4 @@
-from unittest.mock import MagicMock, patch
+from unittest.mock import patch
 
 import pytest
 
@@ -51,26 +51,6 @@ def test_unsupported(_):
     assert 0 == len(actual)
 
 
-def test_extracts_specifier_versions():
-    expected = {"3.8"}
-    classifier = DependencyClassifier(set())
-
-    # Test with a requirement that has multiple specifiers
-    requirement = MagicMock()
-    requirement.specifier = MagicMock()
-    requirement.specifier.__iter__.return_value = [
-        MagicMock(operator=">=", version="3.8.0"),
-        MagicMock(operator="<", version="4.0.0"),
-    ]
-
-    # Mock version_parse to return version objects
-    with patch("troml.classifiers.version_parse") as mock_parse:
-        mock_parse.side_effect = lambda _: MagicMock(major=3, minor=8, patch=0)
-        actual = classifier.get_specifier_versions(requirement)
-
-    assert expected == actual
-
-
 @pytest.mark.parametrize(
     ("specifier", "expected"),
     [
@@ -80,6 +60,8 @@ def test_extracts_specifier_versions():
         (">=3.12,<3.13.2", {"3.12", "3.13"}),
         (">=3.11,<3.14,!=3.12.*", {"3.11", "3.13"}),
         (">=3.11,<3.13,!=3.12.1", {"3.11", "3.12"}),
+        (">=3.12,!=3.12.0,<3.13", {"3.12"}),
+        (">=3.12,!=3.12.*,<3.14", {"3.13"}),
         ("==3.12.*", {"3.12"}),
         ("==3.12.4", {"3.12"}),
         ("~=3.12.1", {"3.12"}),
