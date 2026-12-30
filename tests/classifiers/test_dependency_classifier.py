@@ -1,5 +1,7 @@
 from unittest.mock import MagicMock, patch
 
+import pytest
+
 from troml.classifiers import DependencyClassifier
 
 
@@ -67,3 +69,38 @@ def test_extracts_specifier_versions():
         actual = classifier.get_specifier_versions(requirement)
 
     assert expected == actual
+
+
+@pytest.mark.parametrize(
+    ("specifier", "expected"),
+    [
+        (">=3.11,<3.14", {"3.11", "3.12", "3.13"}),
+        (">=3.11,<=3.13", {"3.11", "3.12", "3.13"}),
+        (">=3.12.4,<3.13", {"3.12"}),
+        (">=3.12,<3.13.2", {"3.12", "3.13"}),
+        (">=3.11,<3.14,!=3.12.*", {"3.11", "3.13"}),
+        (">=3.11,<3.13,!=3.12.1", {"3.11", "3.12"}),
+        ("==3.12.*", {"3.12"}),
+        ("==3.12.4", {"3.12"}),
+        ("~=3.12.1", {"3.12"}),
+    ],
+)
+@patch("typer.secho")
+def test_python_specifiers(_, specifier, expected):
+    actual = set()
+
+    DependencyClassifier(actual).handle(f"Python{specifier}")
+
+    prefix = "Programming Language :: Python"
+    assert actual == {prefix} | {f"{prefix} :: {version}" for version in expected}
+
+
+@patch("typer.secho")
+def test_django_upper_limit(_):
+    actual = set()
+
+    DependencyClassifier(actual).handle("django>=5.1.1,<6.0")
+
+    assert "Framework :: Django :: 5.1" in actual
+    assert "Framework :: Django :: 5.2" in actual
+    assert "Framework :: Django :: 6.0" not in actual
