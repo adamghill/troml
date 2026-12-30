@@ -1,3 +1,9 @@
+# Unreleased
+
+- `check` and `suggest` report outdated classifiers, e.g. Python 3.8 with `requires-python = ">=3.13"`. This can make `check` fail for packages that passed before.
+- `check` and `suggest` report invalid classifiers.
+- Add `--prune` option to `suggest --fix` to remove outdated classifiers.
+
 # 0.5.0
 
 - Add `pre-commit` hook.

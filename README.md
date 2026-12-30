@@ -1,6 +1,6 @@
 # troml 🥁
 
-`troml` provides a list of potential classifiers that could be added to a Python package.
+`troml` is a linter for the classifiers of a Python package. It finds classifiers that are missing, outdated, or invalid.
 
 It supports modern Python packages that use the [`pyproject.toml`](https://packaging.python.org/en/latest/guides/writing-pyproject-toml/) standard (aka [PEP 621](https://peps.python.org/pep-0621/) and [PEP 639](https://peps.python.org/pep-0639/)). `troml` also follows [PEP 561](https://peps.python.org/pep-0561/) to determine whether a package should be considered typed or not.
 
@@ -49,9 +49,15 @@ Provides an output of suggested classifiers. The default if no other command is 
 
 #### --fix
 
-Automatically add classifiers in the `pyproject.toml` based on the suggestions. Will not remove existing classifiers.
+Automatically add classifiers in the `pyproject.toml` based on the suggestions. Will not remove outdated or invalid classifiers.
 
 `uvx troml suggest --fix /path/to/pyproject.toml`
+
+#### --prune
+
+Remove outdated classifiers. Only changes `pyproject.toml` if used with `--fix`.
+
+`uvx troml suggest --fix --prune /path/to/pyproject.toml`
 
 #### --no-multiline
 
@@ -61,7 +67,7 @@ Output the classifiers in a single-line. No-op if used without `--fix`.
 
 ### check
 
-Exits with an error code if there are any suggested classifiers. Useful for `pre-commit`, CI/CD, etc.
+Exits with an error code if there are any suggested, outdated, or invalid classifiers. Useful for `pre-commit`, CI/CD, etc.
 
 `uvx troml check /path/to/pyproject.toml`
 
@@ -94,6 +100,16 @@ repos:
 ### Typing
 
 `troml` will suggest the "Typing :: Typed" classifier based on the existence of the `py.typed` file in the same directory as the `pyproject.toml` file.
+
+## Problems with existing classifiers
+
+### Outdated
+
+Versions that are not supported by `project.requires-python` or a dependency, e.g. `Programming Language :: Python :: 3.8` with `requires-python = ">=3.13"`.
+
+### Invalid
+
+Classifiers that do not exist, usually because of a typo. PyPI rejects packages with invalid classifiers. `Private :: Do Not Upload` and other `Private` classifiers are allowed.
 
 ## FAQ
 
