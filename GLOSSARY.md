@@ -25,7 +25,7 @@ A classifier for a version that is not supported by any requirement it matches.
 _Avoid_: Stale classifier, old classifier, deprecated classifier
 
 **Invalid classifier**:
-A classifier that is not in the official list, usually because of a typo.
+A classifier that is not in the official list, usually because of a typo. An unknown version of a known classifier is not invalid, since it can be newer than the list.
 _Avoid_: Unknown classifier, wrong classifier
 
 **Legacy license classifier**:

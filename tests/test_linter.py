@@ -1,3 +1,5 @@
+import pytest
+
 from troml.linter import get_invalid_classifiers, get_outdated_classifiers
 
 PYTHON = "Programming Language :: Python"
@@ -46,3 +48,13 @@ def test_invalid(capsys):
 
 def test_deprecated_is_not_invalid():
     assert get_invalid_classifiers(["Framework :: Django CMS :: 4.2"]) == []
+
+
+@pytest.mark.parametrize("classifier", ["Framework :: Django :: 99.0", f"{PYTHON} :: 3.99"])
+def test_unknown_version_is_not_invalid(classifier):
+    assert get_invalid_classifiers([classifier]) == []
+
+
+@pytest.mark.parametrize("classifier", ["Framework :: Djangoo :: 5.2", "Framework :: Flask :: 3.0"])
+def test_version_of_classifier_without_versions_is_invalid(classifier):
+    assert get_invalid_classifiers([classifier]) == [classifier]

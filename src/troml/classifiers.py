@@ -7,7 +7,7 @@ from trove_classifiers import classifiers as trove_classifiers
 from typeguard import typechecked
 
 from troml.python_versions import is_python_released
-from troml.requirements import is_version_supported, match_classifier
+from troml.requirements import has_minimum_version, is_version_supported, match_classifier
 
 
 @dataclass
@@ -21,6 +21,24 @@ class Classifier:
         raise NotImplementedError()
 
 
+# Directories that can have a `py.typed` file which is not for the package itself
+IGNORED_DIRECTORIES = {"build", "dist", "docs", "examples", "node_modules", "test", "tests", "vendor", "venv"}
+
+
+@typechecked
+def has_py_typed(path: Path) -> bool:
+    """Whether there is a `py.typed` in the directory or in a package, e.g. `package/` or `src/package/`."""
+
+    for pattern in ("py.typed", "*/py.typed", "*/*/py.typed"):
+        for file in path.glob(pattern):
+            directories = file.relative_to(path).parts[:-1]
+
+            if not any(d.startswith(".") or d in IGNORED_DIRECTORIES for d in directories):
+                return True
+
+    return False
+
+
 @dataclass
 class TypingTypedClassifier(Classifier):
     """Typing :: Typed classifier."""
@@ -29,7 +47,7 @@ class TypingTypedClassifier(Classifier):
     def handle(self, path: Path) -> None:
         typed_classifier = "Typing :: Typed"
 
-        if (path / "py.typed").exists() and typed_classifier not in self.classifiers:
+        if typed_classifier not in self.classifiers and has_py_typed(path):
             typer.secho(" - Add typed classifier based on py.typed file", fg=typer.colors.GREEN)
             self.classifiers.add(typed_classifier)
 
@@ -106,22 +124,31 @@ class DependencyClassifier(Classifier):
         requirement = Requirement(dependency)
         new_classifiers: set = set()
 
-        for classifier in trove_classifiers:
-            match = match_classifier(requirement, classifier)
+        is_python = requirement.name.lower() == "python"
+        matches = {c: match["version"] for c in trove_classifiers if (match := match_classifier(requirement, c))}
+        has_minor_versions = any(version and "." in version for version in matches.values())
 
-            if match is None or classifier in self.classifiers:
+        for classifier, version in matches.items():
+            if classifier in self.classifiers:
                 continue
 
-            if version := match["version"]:
-                # Only suggest a major version, e.g. "Python :: 3", if the first release of it is supported
-                if "." not in version and not requirement.specifier.contains(version):
+            if version:
+                # Without a minimum version, every version ever released would be suggested
+                if not has_minimum_version(requirement.specifier):
+                    continue
+
+                # Major versions, e.g. "Django :: 6", do not add anything to "Django :: 6.0"
+                if "." not in version and has_minor_versions:
                     continue
 
                 if not is_version_supported(requirement.specifier, version):
                     continue
 
-                if requirement.name.lower() == "python" and not is_python_released(version):
+                if is_python and not is_python_released(version):
                     continue
+            elif is_python:
+                # "Python" does not add anything to "Python :: 3.14"
+                continue
 
             new_classifiers.add(classifier)
 

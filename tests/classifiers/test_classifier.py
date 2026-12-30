@@ -47,6 +47,27 @@ class TestTypingTypedClassifier:
         mock_secho.assert_not_called()
 
 
+    @pytest.mark.parametrize(
+        ("directory", "expected"),
+        [
+            ("package", True),
+            ("src/package", True),
+            ("tests/package", False),
+            (".venv/package", False),
+        ],
+    )
+    def test_py_typed_in_directory(self, tmp_path, directory, expected):
+        """Test that py.typed is found in a package, but not in other directories."""
+        (tmp_path / directory).mkdir(parents=True)
+        (tmp_path / directory / "py.typed").touch()
+        classifiers = set()
+
+        with patch("typer.secho"):
+            TypingTypedClassifier(classifiers).handle(tmp_path)
+
+        assert ("Typing :: Typed" in classifiers) is expected
+
+
 class TestLicenseClassifier:
     def test_removes_legacy_license_classifier(self):
         """Test that legacy license classifiers are removed when license is specified."""

@@ -74,7 +74,7 @@ def test_python_specifiers(_, specifier, expected):
     DependencyClassifier(actual).handle(f"Python{specifier}")
 
     prefix = "Programming Language :: Python"
-    assert actual == {prefix} | {f"{prefix} :: {version}" for version in expected}
+    assert actual == {f"{prefix} :: {version}" for version in expected}
 
 
 @patch("typer.secho")
@@ -86,3 +86,25 @@ def test_django_upper_limit(_):
     assert "Framework :: Django :: 5.1" in actual
     assert "Framework :: Django :: 5.2" in actual
     assert "Framework :: Django :: 6.0" not in actual
+
+
+@pytest.mark.parametrize("specifier", ["", "<6.0", "!=5.0"])
+@patch("typer.secho")
+def test_no_versions_without_minimum(_, specifier):
+    actual = set()
+
+    DependencyClassifier(actual).handle(f"django{specifier}")
+
+    assert actual == {"Framework :: Django"}
+
+
+@patch("typer.secho")
+def test_major_versions_only_without_minor_versions(_):
+    actual = set()
+
+    DependencyClassifier(actual).handle("django>=5.2")
+    DependencyClassifier(actual).handle("pydantic>=2.1")
+
+    assert "Framework :: Django :: 6.0" in actual
+    assert "Framework :: Django :: 6" not in actual
+    assert "Framework :: Pydantic :: 2" in actual

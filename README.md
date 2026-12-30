@@ -73,7 +73,7 @@ Exits with an error code if there are any suggested, outdated, or invalid classi
 
 ## pre-commit
 
-Add `troml` to `.pre-commit-config.yaml` to run `troml check` when the `pyproject.toml` or `py.typed` file in the root of the repository changes.
+Add `troml` to `.pre-commit-config.yaml` to run `troml check` when the `pyproject.toml` in the root of the repository or a `py.typed` file changes.
 
 ```yaml
 repos:
@@ -97,9 +97,11 @@ repos:
 
 `troml` will suggest classifiers based on the dependencies in `project.dependencies`, `project.dependency-groups`, and `tool.uv.constraint-dependencies`.
 
+Versions are only suggested if the dependency has a minimum version, e.g. `django>=5.2`.
+
 ### Typing
 
-`troml` will suggest the "Typing :: Typed" classifier based on the existence of the `py.typed` file in the same directory as the `pyproject.toml` file.
+`troml` will suggest the "Typing :: Typed" classifier based on the existence of a `py.typed` file in the package, e.g. `package/py.typed` or `src/package/py.typed`, or in the same directory as the `pyproject.toml` file.
 
 ## Problems with existing classifiers
 
@@ -109,7 +111,7 @@ Versions that are not supported by `project.requires-python` or a dependency, e.
 
 ### Invalid
 
-Classifiers that do not exist, usually because of a typo. PyPI rejects packages with invalid classifiers. `Private :: Do Not Upload` and other `Private` classifiers are allowed.
+Classifiers that do not exist, usually because of a typo. PyPI rejects packages with invalid classifiers. Unknown versions, e.g. `Framework :: Django :: 99.0`, are not reported because they can be newer than the installed list of classifiers. `Private :: Do Not Upload` and other `Private` classifiers are allowed.
 
 ## FAQ
 
