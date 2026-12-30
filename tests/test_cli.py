@@ -29,3 +29,14 @@ def test_command_does_not_run_default(tmp_path):
     assert actual.exit_code == 0
     assert "No suggested classifiers" in actual.output
     assert "No classifier suggestions" not in actual.output
+
+
+def test_check_with_suggestions(tmp_path):
+    (tmp_path / "pyproject.toml").write_text(
+        '[project]\nname = "test"\nrequires-python = ">=3.13"\nclassifiers = []\n'
+    )
+
+    actual = runner.invoke(app, ["check", str(tmp_path)])
+
+    assert actual.exit_code == 1
+    assert "There are suggested classifiers" in actual.output

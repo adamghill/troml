@@ -45,25 +45,25 @@ Each command optionally accepts a path as the first argument. Defaults to `.` fo
 
 Provides an output of suggested classifiers. The default if no other command is used.
 
-`uvx troml suggest /path/to/pypyproject.toml`
+`uvx troml suggest /path/to/pyproject.toml`
 
 #### --fix
 
 Automatically add classifiers in the `pyproject.toml` based on the suggestions. Will not remove existing classifiers.
 
-`uvx troml suggest --fix /path/to/pypyproject.toml`
+`uvx troml suggest --fix /path/to/pyproject.toml`
 
 #### --no-multiline
 
 Output the classifiers in a single-line. No-op if used without `--fix`.
 
-`uvx troml suggest --fix --multiline /path/to/pypyproject.toml`
+`uvx troml suggest --fix --no-multiline /path/to/pyproject.toml`
 
 ### check
 
 Exits with an error code if there are any suggested classifiers. Useful for `pre-commit`, CI/CD, etc.
 
-`uvx troml check /path/to/pypyproject.toml`
+`uvx troml check /path/to/pyproject.toml`
 
 ## Supported classifiers
 

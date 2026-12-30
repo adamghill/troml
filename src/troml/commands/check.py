@@ -16,7 +16,7 @@ def check(path: Annotated[Path, typer.Argument(help="The path of the pyproject.t
     (classifiers, suggested_classifiers) = get_suggested_classifiers(path=path)
 
     if sorted(classifiers) != suggested_classifiers:
-        # typer.secho("\nThere are suggested classifiers", err=True, fg=typer.colors.RED)
+        typer.secho("\nThere are suggested classifiers", err=True, fg=typer.colors.RED)
         raise typer.Exit(1)
 
     typer.secho("\nNo suggested classifiers ✨", fg=typer.colors.GREEN)
