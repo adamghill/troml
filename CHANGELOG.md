@@ -1,3 +1,9 @@
+# 0.4.2
+
+- Fix `check` and `suggest` to accept the path of a `pyproject.toml` file, not only its directory.
+- Check argument types at runtime with `typeguard`.
+- Fix incorrect examples in the readme.
+
 # 0.4.1
 
 - Fix to only show typed output when that classified is added.
