@@ -37,33 +37,33 @@ Install `troml` to the Python user install directory. More details [in the pip d
 
 ### path
 
-`troml` optionally accepts a path as the first argument. Defaults to `.` for the current directory.
+Each command optionally accepts a path as the first argument. Defaults to `.` for the current directory.
 
-`uvx troml /path/to/pypyproject.toml`
+`uvx troml suggest /path/to/pyproject.toml`
 
 ### suggest
 
 Provides an output of suggested classifiers. The default if no other command is used.
 
-`uvx troml suggest /path/to/pypyproject.toml`
+`uvx troml suggest /path/to/pyproject.toml`
 
 #### --fix
 
 Automatically add classifiers in the `pyproject.toml` based on the suggestions. Will not remove existing classifiers.
 
-`uvx troml suggest --fix /path/to/pypyproject.toml`
+`uvx troml suggest --fix /path/to/pyproject.toml`
 
 #### --no-multiline
 
 Output the classifiers in a single-line. No-op if used without `--fix`.
 
-`uvx troml suggest --fix --multiline /path/to/pypyproject.toml`
+`uvx troml suggest --fix --no-multiline /path/to/pyproject.toml`
 
 ### check
 
 Exits with an error code if there are any suggested classifiers. Useful for `pre-commit`, CI/CD, etc.
 
-`uvx troml check /path/to/pypyproject.toml`
+`uvx troml check /path/to/pyproject.toml`
 
 ## Supported classifiers
 
@@ -105,7 +105,7 @@ In a happy coincidence, "trommel" in Dutch means "drum".
 
 ### Run from source
 
-`uv run troml [PATH-TO-PYPROJECT-TOML]`
+`uv run troml suggest [PATH-TO-PYPROJECT-TOML]`
 
 ### Commands
 

@@ -1,4 +1,5 @@
 import re
+from copy import copy
 from dataclasses import dataclass
 from pathlib import Path
 
@@ -6,6 +7,30 @@ import typer
 from packaging.requirements import Requirement
 from packaging.version import parse as version_parse
 from trove_classifiers import classifiers as trove_classifiers
+from typeguard import typechecked
+
+from troml.loader import get_pyproject_data
+
+
+@typechecked
+def get_suggested_classifiers(path: Path) -> tuple[list[str], list[str]]:
+    """Get suggested classifiers for a library."""
+
+    data = get_pyproject_data(path)
+
+    project = data.get("project", {})
+    classifiers = project.get("classifiers", [])
+
+    suggested_classifiers = set(copy(classifiers))
+
+    TypingTypedClassifier(suggested_classifiers).handle(path=path)
+    LicenseClassifier(suggested_classifiers).handle(project=project)
+    PythonClassifier(suggested_classifiers).handle(project=project)
+    DependenciesClassifier(suggested_classifiers).handle(data=data)
+
+    sorted_suggested_classifiers = sorted(suggested_classifiers)
+
+    return (classifiers, sorted_suggested_classifiers)
 
 
 @dataclass
@@ -14,6 +39,7 @@ class Classifier:
 
     classifiers: set
 
+    @typechecked
     def handle(self, *args, **kwargs) -> None:
         raise NotImplementedError()
 
@@ -22,10 +48,11 @@ class Classifier:
 class TypingTypedClassifier(Classifier):
     """Typing :: Typed classifier."""
 
-    def handle(self, cwd: Path) -> None:
+    @typechecked
+    def handle(self, path: Path) -> None:
         typed_classifier = "Typing :: Typed"
 
-        if (cwd / "py.typed").exists() and typed_classifier not in self.classifiers:
+        if (path / "py.typed").exists() and typed_classifier not in self.classifiers:
             typer.secho(" - Add typed classifier based on py.typed file", fg=typer.colors.GREEN)
             self.classifiers.add(typed_classifier)
 
@@ -34,6 +61,7 @@ class TypingTypedClassifier(Classifier):
 class LicenseClassifier(Classifier):
     """Deal with the legacy license classifier."""
 
+    @typechecked
     def handle(self, project: dict) -> None:
         if project.get("license") or project.get("license-files"):
             for classifier in list(self.classifiers):
@@ -49,6 +77,7 @@ class LicenseClassifier(Classifier):
 class PythonClassifier(Classifier):
     """Python classifiers."""
 
+    @typechecked
     def handle(self, project: dict) -> None:
         if requires_python := project.get("requires-python"):
             dependency = f"Python{requires_python}"
@@ -59,10 +88,12 @@ class PythonClassifier(Classifier):
 class DependenciesClassifier(Classifier):
     """Dependencies classifiers."""
 
+    @typechecked
     def handle(self, data: dict) -> None:
         for dependency in self.get_dependencies(data=data):
             DependencyClassifier(self.classifiers).handle(dependency)
 
+    @typechecked
     def get_dependencies(self, data: dict) -> list[str]:
         project = data.get("project", {})
         tool = data.get("tool", {})
@@ -93,6 +124,7 @@ class DependenciesClassifier(Classifier):
 class DependencyClassifier(Classifier):
     """Dependency classifiers"""
 
+    @typechecked
     def handle(self, dependency: str) -> None:
         requirement = Requirement(dependency)
         specifier_versions = self.get_specifier_versions(requirement=requirement)
@@ -120,6 +152,7 @@ class DependencyClassifier(Classifier):
         elif len(new_classifiers) == 1:
             typer.secho(f" - Add classifier for {requirement}", fg=typer.colors.GREEN)
 
+    @typechecked
     def get_specifier_versions(self, requirement: Requirement) -> set[str]:
         """Get the major.minor versions in requirement specifier for potential inclusion in classifiers.
 
