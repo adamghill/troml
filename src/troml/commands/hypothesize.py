@@ -175,7 +175,7 @@ def get_requirement(data: dict, framework: str | None) -> Requirement:
 
 
 @typechecked
-def add_supported_versions(versions, minor_versions: set[str], requirement: Requirement, framework: str | None):
+def add_supported_versions(versions, minor_versions: set[int], requirement: Requirement, framework: str | None):
     # TODO: Support other dependencies
     if framework is None:
         # Add versions of Python that are currently supported and fit within the specifiers
