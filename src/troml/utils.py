@@ -1,8 +1,10 @@
 from collections.abc import Iterable
 
 import typer
+from typeguard import typechecked
 
 
+@typechecked
 def echo_classifiers(title: str, classifiers: Iterable) -> None:
     typer.secho(title, fg=typer.colors.BLUE)
 

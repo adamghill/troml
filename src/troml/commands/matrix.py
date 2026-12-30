@@ -9,6 +9,7 @@ import httpx
 import typer
 from packaging.requirements import Requirement
 from tomlkit import dumps as toml_dumps
+from typeguard import typechecked
 
 from troml.commands import Output
 from troml.commands.hypothesize import Source, hypothesize
@@ -18,8 +19,8 @@ logger = logging.getLogger(__name__)
 app = typer.Typer()
 
 
-def get_dependency_requires_python(dependency: str, no_cache: bool = False) -> dict:
-    url = f"https://pypi.org/simple/{dependency}/"
+@typechecked
+def get_pypi_cache_key_file_path(dependency: str) -> Path:
     file_cache_key = "pypi-simple"
 
     app_dir = Path(typer.get_app_dir("troml"))
@@ -29,7 +30,16 @@ def get_dependency_requires_python(dependency: str, no_cache: bool = False) -> d
     cache_path.mkdir(exist_ok=True)
     file_path = cache_path / file_cache_key
 
-    # If no_cache is set, always fetch fresh data and overwrite the cache
+    return file_path
+
+
+@typechecked
+def get_dependency_requires_python_from_pypi(dependency: str, no_cache: bool = False) -> dict:
+    dependency = dependency.lower()
+    url = f"https://pypi.org/simple/{dependency}/"
+    file_path = get_pypi_cache_key_file_path(dependency=dependency)
+
+    # If no_cache is set or it's been more than an hour, fetch fresh data and update the cache
     if (
         no_cache
         or not file_path.exists()
@@ -84,8 +94,9 @@ def get_dependency_requires_python(dependency: str, no_cache: bool = False) -> d
     return result
 
 
-@app.command()
-def matrix(
+@app.command(name="matrix")
+@typechecked
+def command(
     path: Annotated[Path, typer.Argument(help="The path of the pyproject.toml.")] = Path("."),
     dependencies: Annotated[
         list[str] | None, typer.Option("--dependency", help="The dependency for the matrix.")
@@ -100,13 +111,15 @@ def matrix(
     python_versions = hypothesize(path=path, source=source)
     result = {"include": []}
 
-    dependencies = [d.lower() for d in dependencies]
+    dependencies = [d.lower() for d in dependencies or []]
 
     for python_version in python_versions:
         for dependency in dependencies:
             dependency_versions = hypothesize(path=path, framework=dependency, source=source)
 
-            dependency_requires_python_hash = get_dependency_requires_python(dependency=dependency, no_cache=no_cache)
+            dependency_requires_python_hash = get_dependency_requires_python_from_pypi(
+                dependency=dependency, no_cache=no_cache
+            )
 
             for dependency_version in dependency_versions:
                 if dependency_data := dependency_requires_python_hash.get(dependency_version):
@@ -124,10 +137,10 @@ def matrix(
 
     if output == Output.JSON:
         if pretty:
-            print(json_dumps(result, indent=2))
+            typer.echo(json_dumps(result, indent=2))
         else:
-            print(json_dumps(result))
+            typer.echo(json_dumps(result))
     elif output == Output.TOML:
-        print(toml_dumps(result))
+        typer.echo(toml_dumps(result))
     else:
         raise NotImplementedError(f"Unknown output: {output}")

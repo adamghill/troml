@@ -2,6 +2,7 @@ from pathlib import Path
 from typing import Annotated
 
 import typer
+from typeguard import typechecked
 
 from troml.classifiers import get_suggested_classifiers
 from troml.loader import get_path
@@ -11,7 +12,8 @@ from troml.writer import write
 app = typer.Typer()
 
 
-@app.command()
+@app.command(name="suggest")
+@typechecked
 def command(
     path: Annotated[Path, typer.Argument(help="The path of the pyproject.toml.")] = Path("."),
     fix: Annotated[bool, typer.Option(help="Automatically update classifiers.")] = False,  # noqa: FBT002

@@ -2,7 +2,8 @@ from enum import Enum
 
 
 class Output(str, Enum):
-    # COMMA_DELIMITED = "comma-delimited"
+    """Output options for commands."""
+
     NEW_LINE_DELIMITED = "new-line-delimited"
     JSON = "json"
     TOML = "toml"

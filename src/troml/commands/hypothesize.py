@@ -10,6 +10,7 @@ from packaging.requirements import Requirement
 from packaging.version import Version
 from packaging.version import parse as version_parse
 from tomlkit import dumps as toml_dumps
+from typeguard import typechecked
 
 from troml.classifiers import DependenciesClassifier
 from troml.commands import Output
@@ -43,6 +44,7 @@ PYTHON_EOL_DATES = {
 }
 
 
+@typechecked
 def supported_python_versions() -> set[str]:
     """Return a list of supported (non-EOL) Python versions."""
 
@@ -55,14 +57,15 @@ current_supported_python_versions = supported_python_versions()
 
 
 @app.command(name="hypothesize")
+@typechecked
 def command(
     path: Annotated[Path, typer.Argument(help="The path of the pyproject.toml.")] = Path("."),
-    framework: Annotated[str | None, typer.Option(help="sadf")] = None,
-    source: Annotated[
-        Source, typer.Option(help="Source to use to calculate testable versions. Defaults to 'classifiers'.")
-    ] = Source.CLASSIFIERS,
-    output: Annotated[Output, typer.Option(help="The style of output. Defaults to 'json'.")] = Output.JSON,
+    framework: Annotated[str | None, typer.Option(help="The framework to use.")] = None,
+    source: Annotated[Source, typer.Option(help="Source to use to calculate testable versions.")] = Source.CLASSIFIERS,
+    output: Annotated[Output, typer.Option(help="The style of output.")] = Output.JSON,
 ) -> None:
+    """Calculate testable dependencies for a requirement."""
+
     results = hypothesize(path=path, framework=framework, source=source)
 
     if output == Output.JSON:
@@ -76,6 +79,7 @@ def command(
         raise NotImplementedError(f"Unknown output: {output}")
 
 
+@typechecked
 def hypothesize(
     path: Path = Path("."),
     framework: str | None = None,
@@ -145,6 +149,7 @@ def hypothesize(
     raise AssertionError("Unknown source")
 
 
+@typechecked
 def get_requirement(data: dict, framework: str | None) -> Requirement:
     requirement = None
 
@@ -169,6 +174,7 @@ def get_requirement(data: dict, framework: str | None) -> Requirement:
     return requirement
 
 
+@typechecked
 def add_supported_versions(versions, minor_versions: set[str], requirement: Requirement, framework: str | None):
     # TODO: Support other dependencies
     if framework is None:
