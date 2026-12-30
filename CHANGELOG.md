@@ -1,5 +1,7 @@
-# 0.4.2
+# 0.5.0
 
+- Add `pre-commit` hook.
+- Fix unreleased Python versions being suggested.
 - Fix `check` and `suggest` to accept the path of a `pyproject.toml` file, not only its directory.
 - Check argument types at runtime with `typeguard`.
 - Fix incorrect examples in the readme.

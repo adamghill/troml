@@ -10,6 +10,7 @@ from trove_classifiers import classifiers as trove_classifiers
 from typeguard import typechecked
 
 from troml.loader import get_pyproject_data
+from troml.python_versions import is_python_released
 
 
 @typechecked
@@ -140,6 +141,9 @@ class DependencyClassifier(Classifier):
                 version = match.groupdict().get("version")
 
                 if version and not requirement.specifier.contains(version) and version not in specifier_versions:
+                    continue
+
+                if version and requirement.name.lower() == "python" and not is_python_released(version):
                     continue
 
                 if potential_classifier and potential_classifier not in (self.classifiers | new_classifiers):

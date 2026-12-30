@@ -65,11 +65,23 @@ Exits with an error code if there are any suggested classifiers. Useful for `pre
 
 `uvx troml check /path/to/pyproject.toml`
 
+## pre-commit
+
+Add `troml` to `.pre-commit-config.yaml` to run `troml check` when the `pyproject.toml` or `py.typed` file in the root of the repository changes.
+
+```yaml
+repos:
+  - repo: https://github.com/adamghill/troml
+    rev: 0.5.0
+    hooks:
+      - id: troml
+```
+
 ## Supported classifiers
 
 ### Python version
 
-`troml` will read `project.python-requires` and suggest classifiers based on it.
+`troml` will read `project.python-requires` and suggest classifiers based on it. Python versions that have not been released yet are not suggested.
 
 ### License (deprecated)
 

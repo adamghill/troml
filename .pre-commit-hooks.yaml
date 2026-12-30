@@ -1,0 +1,7 @@
+- id: troml
+  name: troml
+  description: Check for missing classifiers in pyproject.toml.
+  entry: troml check
+  language: python
+  files: ^(pyproject\.toml|py\.typed)$
+  pass_filenames: false
