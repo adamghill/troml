@@ -58,7 +58,9 @@ class LicenseClassifier(Classifier):
 
     @typechecked
     def handle(self, project: dict) -> None:
-        if project.get("license") or project.get("license-files"):
+        # Only a license expression, e.g. `license = "MIT"`, replaces the classifiers. The older `license = { text = "MIT" }`
+        # and `license-files` do not say which license it is in a standard way.
+        if isinstance(project.get("license"), str):
             for classifier in list(self.classifiers):
                 if classifier.startswith("License :: "):
                     typer.secho(

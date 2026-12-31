@@ -82,6 +82,24 @@ class TestLicenseClassifier:
         assert not any(c.startswith("License ::") for c in classifiers)
         mock_secho.assert_called_once()
 
+    @pytest.mark.parametrize(
+        "project",
+        [
+            {"license": {"text": "MIT"}},
+            {"license": {"file": "LICENSE"}},
+            {"license-files": ["LICENSE"]},
+        ],
+    )
+    def test_no_change_without_license_expression(self, project):
+        """Test that license classifiers are only removed when a license expression replaces them."""
+        classifiers = {"License :: OSI Approved :: MIT License"}
+
+        with patch("typer.secho") as mock_secho:
+            LicenseClassifier(classifiers).handle(project)
+
+        assert classifiers == {"License :: OSI Approved :: MIT License"}
+        mock_secho.assert_not_called()
+
     def test_no_change_when_no_license_specified(self):
         """Test that license classifiers remain unchanged when no license is specified."""
         classifiers = {"License :: OSI Approved :: MIT License"}

@@ -1,3 +1,7 @@
+# 0.6.1
+
+- Fix license classifiers being removed when `project.license` is not a license expression, e.g. `license = { text = "MIT" }`.
+
 # 0.6.0
 
 - `check` and `suggest` report outdated classifiers, e.g. Python 3.8 with `requires-python = ">=3.13"`. This can make `check` fail for packages that passed before.
