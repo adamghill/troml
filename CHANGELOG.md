@@ -1,4 +1,4 @@
-# Unreleased
+# 0.6.0
 
 - `check` and `suggest` report outdated classifiers, e.g. Python 3.8 with `requires-python = ">=3.13"`. This can make `check` fail for packages that passed before.
 - `check` and `suggest` report invalid classifiers.
