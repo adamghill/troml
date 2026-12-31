@@ -78,7 +78,7 @@ Add `troml` to `.pre-commit-config.yaml` to run `troml check` when the `pyprojec
 ```yaml
 repos:
   - repo: https://github.com/adamghill/troml
-    rev: 0.5.0
+    rev: 0.6.0
     hooks:
       - id: troml
 ```
