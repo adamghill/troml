@@ -78,7 +78,7 @@ Add `troml` to `.pre-commit-config.yaml` to run `troml check` when the `pyprojec
 ```yaml
 repos:
   - repo: https://github.com/adamghill/troml
-    rev: 0.6.0
+    rev: 0.6.1
     hooks:
       - id: troml
 ```
@@ -91,7 +91,7 @@ repos:
 
 ### License (deprecated)
 
-`troml` will suggest removing the legacy license classifiers.
+`troml` will suggest removing the legacy license classifiers if `project.license` is a license expression, e.g. `license = "MIT"`. The older `license = { text = "MIT" }` does not replace them.
 
 ### Dependencies
 

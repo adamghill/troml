@@ -29,5 +29,5 @@ A classifier that is not in the official list, usually because of a typo. An unk
 _Avoid_: Unknown classifier, wrong classifier
 
 **Legacy license classifier**:
-A license classifier in a package that also declares its license in the standard field, which replaces it.
+A license classifier in a package that also has a license expression, e.g. `MIT`, which replaces it.
 _Avoid_: Deprecated license
