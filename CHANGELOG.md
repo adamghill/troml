@@ -6,6 +6,7 @@
 - Find `py.typed` inside of the package, not only next to `pyproject.toml`.
 - Don't suggest `Programming Language :: Python` or major versions, e.g. `Framework :: Django :: 6`, when there are more specific classifiers.
 - Don't suggest versions of a dependency without a minimum version.
+- Don't suggest unreleased Django versions.
 
 # 0.5.0
 

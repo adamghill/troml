@@ -6,7 +6,7 @@ from packaging.requirements import Requirement
 from trove_classifiers import classifiers as trove_classifiers
 from typeguard import typechecked
 
-from troml.python_versions import is_python_released
+from troml.release_dates import is_released
 from troml.requirements import has_minimum_version, is_version_supported, match_classifier
 
 
@@ -144,7 +144,7 @@ class DependencyClassifier(Classifier):
                 if not is_version_supported(requirement.specifier, version):
                     continue
 
-                if is_python and not is_python_released(version):
+                if not is_released(requirement.name, version):
                     continue
             elif is_python:
                 # "Python" does not add anything to "Python :: 3.14"
