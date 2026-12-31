@@ -6,7 +6,7 @@ from troml.classifiers import DependencyClassifier
 
 
 @patch("typer.secho")
-def test_django(_):
+def test_django(secho):
     actual = set()
 
     DependencyClassifier(actual).handle("django>=4.2")
@@ -16,7 +16,7 @@ def test_django(_):
 
 
 @patch("typer.secho")
-def test_fastapi(_):
+def test_fastapi(secho):
     actual = set()
 
     DependencyClassifier(actual).handle("fastapi>=0.116.1")
@@ -25,7 +25,7 @@ def test_fastapi(_):
 
 
 @patch("typer.secho")
-def test_flask(_):
+def test_flask(secho):
     actual = set()
 
     DependencyClassifier(actual).handle("Flask>=3.1.2")
@@ -34,7 +34,7 @@ def test_flask(_):
 
 
 @patch("typer.secho")
-def test_django_cms(_):
+def test_django_cms(secho):
     actual = set()
 
     DependencyClassifier(actual).handle("django-cms>=5.0.2")
@@ -43,12 +43,12 @@ def test_django_cms(_):
 
 
 @patch("typer.secho")
-def test_unsupported(_):
+def test_unsupported(secho):
     actual = set()
 
     DependencyClassifier(actual).handle("nonexistent-package>=1.0.0")
 
-    assert 0 == len(actual)
+    assert len(actual) == 0
 
 
 @pytest.mark.parametrize(
@@ -68,7 +68,7 @@ def test_unsupported(_):
     ],
 )
 @patch("typer.secho")
-def test_python_specifiers(_, specifier, expected):
+def test_python_specifiers(secho, specifier, expected):
     actual = set()
 
     DependencyClassifier(actual).handle(f"Python{specifier}")
@@ -78,7 +78,7 @@ def test_python_specifiers(_, specifier, expected):
 
 
 @patch("typer.secho")
-def test_django_upper_limit(_):
+def test_django_upper_limit(secho):
     actual = set()
 
     DependencyClassifier(actual).handle("django>=5.1.1,<6.0")
@@ -90,7 +90,7 @@ def test_django_upper_limit(_):
 
 @pytest.mark.parametrize("specifier", ["", "<6.0", "!=5.0"])
 @patch("typer.secho")
-def test_no_versions_without_minimum(_, specifier):
+def test_no_versions_without_minimum(secho, specifier):
     actual = set()
 
     DependencyClassifier(actual).handle(f"django{specifier}")
@@ -99,7 +99,7 @@ def test_no_versions_without_minimum(_, specifier):
 
 
 @patch("typer.secho")
-def test_major_versions_only_without_minor_versions(_):
+def test_major_versions_only_without_minor_versions(secho):
     actual = set()
 
     DependencyClassifier(actual).handle("django>=5.2")

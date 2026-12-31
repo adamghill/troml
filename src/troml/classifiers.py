@@ -22,7 +22,17 @@ class Classifier:
 
 
 # Directories that can have a `py.typed` file which is not for the package itself
-IGNORED_DIRECTORIES = {"build", "dist", "docs", "examples", "node_modules", "test", "tests", "vendor", "venv"}
+IGNORED_DIRECTORIES = {
+    "build",
+    "dist",
+    "docs",
+    "examples",
+    "node_modules",
+    "test",
+    "tests",
+    "vendor",
+    "venv",
+}
 
 
 @typechecked
@@ -95,22 +105,14 @@ class DependenciesClassifier(Classifier):
         project = data.get("project", {})
         tool = data.get("tool", {})
 
-        dependencies = []
+        dependencies = list(project.get("dependencies", []))
 
-        if project_dependencies := project.get("dependencies", []):
-            for dependency in project_dependencies:
-                dependencies.append(dependency)
+        for group_dependencies in project.get("dependency-groups", {}).values():
+            # A dependency can be a `dict` with a "include-group" key, however those will already be added to the list of
+            # dependencies
+            dependencies.extend(d for d in group_dependencies if isinstance(d, str))
 
-        for _, group_dependencies in project.get("dependency-groups", {}).items():
-            for dependency in group_dependencies:
-                # `dependency`` can be a `dict` with a "include-group" key, however those will already be added to the
-                # list of dependencies
-                if isinstance(dependency, str):
-                    dependencies.append(dependency)
-
-        if constraint_dependencies := tool.get("uv", {}).get("constraint-dependencies", []):
-            for dependency in constraint_dependencies:
-                dependencies.append(dependency)
+        dependencies.extend(tool.get("uv", {}).get("constraint-dependencies", []))
 
         # TODO: Handle non-standard tools here, e.g. poetry, etc
 
@@ -127,7 +129,11 @@ class DependencyClassifier(Classifier):
         new_classifiers: set = set()
 
         is_python = requirement.name.lower() == "python"
-        matches = {c: match["version"] for c in trove_classifiers if (match := match_classifier(requirement, c))}
+        matches = {
+            c: match["version"]
+            for c in trove_classifiers
+            if (match := match_classifier(requirement, c))
+        }
         has_minor_versions = any(version and "." in version for version in matches.values())
 
         for classifier, version in matches.items():
@@ -157,6 +163,9 @@ class DependencyClassifier(Classifier):
         self.classifiers.update(new_classifiers)
 
         if len(new_classifiers) > 1:
-            typer.secho(f" - Add {len(new_classifiers)} classifiers for {requirement}", fg=typer.colors.GREEN)
+            typer.secho(
+                f" - Add {len(new_classifiers)} classifiers for {requirement}",
+                fg=typer.colors.GREEN,
+            )
         elif len(new_classifiers) == 1:
             typer.secho(f" - Add classifier for {requirement}", fg=typer.colors.GREEN)

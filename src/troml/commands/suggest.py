@@ -13,9 +13,9 @@ from troml.writer import write
 @typechecked
 def suggest(
     path: Annotated[Path, typer.Argument(help="The path of the pyproject.toml.")] = Path("."),
-    fix: Annotated[bool, typer.Option(help="Automatically update classifiers.")] = False,  # noqa: FBT002
-    multiline: Annotated[bool, typer.Option(help="Make classifiers multiline.")] = True,  # noqa: FBT002
-    prune: Annotated[bool, typer.Option("--prune", help="Remove outdated classifiers.")] = False,  # noqa: FBT002
+    fix: Annotated[bool, typer.Option(help="Automatically update classifiers.")] = False,
+    multiline: Annotated[bool, typer.Option(help="Make classifiers multiline.")] = True,
+    prune: Annotated[bool, typer.Option("--prune", help="Remove outdated classifiers.")] = False,
 ) -> None:
     """Suggest new classifiers for a library."""
 
@@ -35,7 +35,9 @@ def suggest(
 
         if fix:
             pyproject_path = path / "pyproject.toml"
-            typer.secho(f"\nWriting classifier suggestions to {pyproject_path}", fg=typer.colors.GREEN)
+            typer.secho(
+                f"\nWriting classifier suggestions to {pyproject_path}", fg=typer.colors.GREEN
+            )
             write(pyproject_path=pyproject_path, classifiers=suggested, multiline=multiline)
 
     if result.outdated and not prune:

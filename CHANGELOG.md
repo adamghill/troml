@@ -1,8 +1,12 @@
-# 0.6.1
+# Changelog
+
+## Unreleased
+
+## 0.6.1
 
 - Fix license classifiers being removed when `project.license` is not a license expression, e.g. `license = { text = "MIT" }`.
 
-# 0.6.0
+## 0.6.0
 
 - `check` and `suggest` report outdated classifiers, e.g. Python 3.8 with `requires-python = ">=3.13"`. This can make `check` fail for packages that passed before.
 - `check` and `suggest` report invalid classifiers.
@@ -12,7 +16,7 @@
 - Don't suggest versions of a dependency without a minimum version.
 - Don't suggest unreleased Django versions.
 
-# 0.5.0
+## 0.5.0
 
 - Add `pre-commit` hook.
 - Fix unreleased Python versions being suggested.
@@ -22,29 +26,29 @@
 - Check argument types at runtime with `typeguard`.
 - Fix incorrect examples in the readme.
 
-# 0.4.1
+## 0.4.1
 
 - Fix to only show typed output when that classified is added.
 
-# 0.4.0
+## 0.4.0
 
 - Add `check` command.
 - Add `--fix` option to `suggest` command.
 - Add `--multiline` extra option for `--fix`.
 
-# 0.3.0
+## 0.3.0
 
 - Much more generic handling of dependency classifiers, so Flask, Django CMS, FastAPI, etc. now work as expected.
 
-# 0.2.0
+## 0.2.0
 
 - Improve output.
 
-# 0.1.1
+## 0.1.1
 
 - Fix missing `packaging` requirement.
 
-# 0.1.0
+## 0.1.0
 
 - Python classifiers based on `project.python-requires`
 - Framework classifiers based on dependencies defined in `project.dependencies`, `project.dependency-groups`, `tool.uv.constraint-dependencies` (only supports Django for now)

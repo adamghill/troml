@@ -8,7 +8,7 @@ from typeguard import typechecked
 
 @typechecked
 def get_path(path: Path | None = None) -> Path:
-    path = path or Path(".").resolve()
+    path = path or Path.cwd()
 
     if not path.exists():
         raise FileNotFoundError("No such directory")

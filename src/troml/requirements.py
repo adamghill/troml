@@ -13,7 +13,9 @@ def match_classifier(requirement: Requirement, classifier: str) -> re.Match | No
     name = re.escape(requirement.name.replace("-", " ").replace("_", " "))
 
     return re.match(
-        rf"^(Framework|Programming Language) :: {name}( :: (?P<version>\d+(\.\d+)?))?$", classifier, re.IGNORECASE
+        rf"^(Framework|Programming Language) :: {name}( :: (?P<version>\d+(\.\d+)?))?$",
+        classifier,
+        re.IGNORECASE,
     )
 
 

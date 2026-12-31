@@ -6,14 +6,24 @@ PYTHON = "Programming Language :: Python"
 
 
 def test_outdated_python():
-    classifiers = [PYTHON, f"{PYTHON} :: 3", f"{PYTHON} :: 3 :: Only", f"{PYTHON} :: 3.8", f"{PYTHON} :: 3.13"]
+    classifiers = [
+        PYTHON,
+        f"{PYTHON} :: 3",
+        f"{PYTHON} :: 3 :: Only",
+        f"{PYTHON} :: 3.8",
+        f"{PYTHON} :: 3.13",
+    ]
     data = {"project": {"requires-python": ">=3.13"}}
 
     assert get_outdated_classifiers(classifiers, data) == [f"{PYTHON} :: 3.8"]
 
 
 def test_outdated_dependency():
-    classifiers = ["Framework :: Django", "Framework :: Django :: 3.2", "Framework :: Django :: 5.2"]
+    classifiers = [
+        "Framework :: Django",
+        "Framework :: Django :: 3.2",
+        "Framework :: Django :: 5.2",
+    ]
     data = {"project": {"dependencies": ["django>=4.2"]}}
 
     assert get_outdated_classifiers(classifiers, data) == ["Framework :: Django :: 3.2"]

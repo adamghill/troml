@@ -64,7 +64,9 @@ def test_check_with_outdated(tmp_path):
 
 
 def test_check_with_invalid(tmp_path):
-    (tmp_path / "pyproject.toml").write_text('[project]\nname = "test"\nclassifiers = ["Framework :: Djangoo"]\n')
+    (tmp_path / "pyproject.toml").write_text(
+        '[project]\nname = "test"\nclassifiers = ["Framework :: Djangoo"]\n'
+    )
 
     actual = runner.invoke(app, ["check", str(tmp_path)])
 

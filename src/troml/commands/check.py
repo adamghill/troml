@@ -9,7 +9,9 @@ from troml.loader import get_path
 
 
 @typechecked
-def check(path: Annotated[Path, typer.Argument(help="The path of the pyproject.toml.")] = Path(".")) -> None:
+def check(
+    path: Annotated[Path, typer.Argument(help="The path of the pyproject.toml.")] = Path("."),
+) -> None:
     """Check if there are missing, outdated, or invalid classifiers for a library."""
 
     result = lint(get_path(path))
