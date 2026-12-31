@@ -29,3 +29,12 @@ repos:
         language: system
         pass_filenames: false
         files: ^(pyproject\.toml|uv\.lock)$
+  # This checkout's troml, not a release
+  - repo: local
+    hooks:
+      - id: troml
+        name: troml check
+        entry: .venv/bin/troml check
+        language: system
+        pass_filenames: false
+        files: ^pyproject\.toml$|(^|/)py\.typed$
