@@ -97,7 +97,7 @@ repos:
 
 `troml` will suggest classifiers based on the dependencies in `project.dependencies`, `project.dependency-groups`, and `tool.uv.constraint-dependencies`.
 
-Versions are only suggested if the dependency has a minimum version, e.g. `django>=5.2`.
+Versions are only suggested if the dependency has a minimum version, e.g. `django>=5.2`. Django versions that have not been released yet are not suggested.
 
 ### Typing
 
