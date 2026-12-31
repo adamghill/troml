@@ -49,8 +49,11 @@ def test_existing_unreleased_python_is_kept():
 
 
 @patch("typer.secho")
-@patch("troml.classifiers.trove_classifiers", ["Framework :: Django :: 5.2", "Framework :: Django :: 99.0"])
-def test_unreleased_django_is_not_suggested(_):
+@patch(
+    "troml.classifiers.trove_classifiers",
+    ["Framework :: Django :: 5.2", "Framework :: Django :: 99.0"],
+)
+def test_unreleased_django_is_not_suggested(secho):
     actual = set()
 
     DependencyClassifier(actual).handle("django>=5.2")

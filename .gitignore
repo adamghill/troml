@@ -1,4 +1,22 @@
-.DS_Store
-.coverage
-.vscode/
+# Python
+.venv/
 __pycache__/
+*.py[cod]
+*.egg-info/
+dist/
+build/
+
+# tooling
+.nox/
+.pytest_cache/
+.coverage
+.coverage.*
+.ruff_cache/
+.hypothesis/
+.cache/
+bench*.json
+
+# editor
+.idea/
+.vscode/
+.DS_Store

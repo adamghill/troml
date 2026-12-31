@@ -46,7 +46,6 @@ class TestTypingTypedClassifier:
         assert "Typing :: Typed" not in classifiers
         mock_secho.assert_not_called()
 
-
     @pytest.mark.parametrize(
         ("directory", "expected"),
         [
@@ -131,7 +130,10 @@ class TestPythonClassifier:
         classifiers = set()
         project = {}
 
-        with patch("typer.secho") as mock_secho, patch.object(DependencyClassifier, "handle") as mock_handle:
+        with (
+            patch("typer.secho") as mock_secho,
+            patch.object(DependencyClassifier, "handle") as mock_handle,
+        ):
             classifier = PythonClassifier(classifiers)
             classifier.handle(project)
 

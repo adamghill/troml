@@ -130,8 +130,8 @@ In a happy coincidence, "trommel" in Dutch means "drum".
 
 ## Development
 
-1. Install `just`: https://just.systems/man/en/packages.html
-2. `just fetch`
+1. Install [uv](https://docs.astral.sh/uv/) and [just](https://just.systems/man/en/packages.html)
+2. `just sync`
 
 ### Run from source
 
@@ -140,10 +140,11 @@ In a happy coincidence, "trommel" in Dutch means "drum".
 ### Commands
 
 - unit tests (via `pytest`): `just test`
+- unit tests on every supported Python version: `just matrix`
 - linting (via `ruff`): `just lint`
-- type checking (via `mypy`): `just type`
+- type checking (via `ty`): `just type`
 - unit test coverage (via `coverage.py`): `just coverage`
-- run 'em all: `just dev`
+- lint, type check, and test: `just check`
 
 ## Inspiration
 
@@ -152,3 +153,7 @@ In a happy coincidence, "trommel" in Dutch means "drum".
 - post about `add-classifers`: https://paultraylor.net/blog/2025/add-classifiers/
 - https://github.com/jvllmr/trove-setup
 - https://pypi.org/project/typer/ for creating the CLI
+
+## License
+
+[MIT](LICENSE)
