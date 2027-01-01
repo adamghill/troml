@@ -3,10 +3,8 @@ from typing import Any
 
 import typer
 from tomlkit import parse
-from typeguard import typechecked
 
 
-@typechecked
 def get_path(path: Path | None = None) -> Path:
     path = path or Path.cwd()
 
@@ -19,7 +17,6 @@ def get_path(path: Path | None = None) -> Path:
     return path
 
 
-@typechecked
 def get_pyproject_data(path: Path) -> dict[str, Any]:
     pyproject_path = path / "pyproject.toml"
 

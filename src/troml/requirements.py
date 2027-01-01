@@ -3,10 +3,8 @@ import re
 from packaging.requirements import Requirement
 from packaging.specifiers import SpecifierSet
 from packaging.version import InvalidVersion, Version
-from typeguard import typechecked
 
 
-@typechecked
 def match_classifier(requirement: Requirement, classifier: str) -> re.Match | None:
     """Match a classifier for a requirement. The `version` group is `None` if the classifier does not have a version."""
 
@@ -19,14 +17,12 @@ def match_classifier(requirement: Requirement, classifier: str) -> re.Match | No
     )
 
 
-@typechecked
 def has_minimum_version(specifier: SpecifierSet) -> bool:
     """Whether the specifier limits how old a version can be, e.g. `>=4.2`, but not `<6` or no specifier at all."""
 
     return any(s.operator not in ("<", "<=", "!=") for s in specifier)
 
 
-@typechecked
 def is_version_supported(specifier: SpecifierSet, version: str) -> bool:
     """Whether any release of a major or major.minor version is allowed by the specifier.
 

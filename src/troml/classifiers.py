@@ -4,7 +4,6 @@ from pathlib import Path
 import typer
 from packaging.requirements import Requirement
 from trove_classifiers import classifiers as trove_classifiers
-from typeguard import typechecked
 
 from troml.release_dates import is_released
 from troml.requirements import has_minimum_version, is_version_supported, match_classifier
@@ -16,7 +15,6 @@ class Classifier:
 
     classifiers: set
 
-    @typechecked
     def handle(self, *args, **kwargs) -> None:
         raise NotImplementedError()
 
@@ -35,7 +33,6 @@ IGNORED_DIRECTORIES = {
 }
 
 
-@typechecked
 def has_py_typed(path: Path) -> bool:
     """Whether there is a `py.typed` in the directory or in a package, e.g. `package/` or `src/package/`."""
 
@@ -53,7 +50,6 @@ def has_py_typed(path: Path) -> bool:
 class TypingTypedClassifier(Classifier):
     """Typing :: Typed classifier."""
 
-    @typechecked
     def handle(self, path: Path) -> None:
         typed_classifier = "Typing :: Typed"
 
@@ -66,7 +62,6 @@ class TypingTypedClassifier(Classifier):
 class LicenseClassifier(Classifier):
     """Deal with the legacy license classifier."""
 
-    @typechecked
     def handle(self, project: dict) -> None:
         # Only a license expression, e.g. `license = "MIT"`, replaces the classifiers. The older
         # `license = { text = "MIT" }` and `license-files` do not say which license it is in a standard way.
@@ -84,7 +79,6 @@ class LicenseClassifier(Classifier):
 class PythonClassifier(Classifier):
     """Python classifiers."""
 
-    @typechecked
     def handle(self, project: dict) -> None:
         if requires_python := project.get("requires-python"):
             dependency = f"Python{requires_python}"
@@ -95,12 +89,10 @@ class PythonClassifier(Classifier):
 class DependenciesClassifier(Classifier):
     """Dependencies classifiers."""
 
-    @typechecked
     def handle(self, data: dict) -> None:
         for dependency in self.get_dependencies(data=data):
             DependencyClassifier(self.classifiers).handle(dependency)
 
-    @typechecked
     def get_dependencies(self, data: dict) -> list[str]:
         project = data.get("project", {})
         tool = data.get("tool", {})
@@ -123,7 +115,6 @@ class DependenciesClassifier(Classifier):
 class DependencyClassifier(Classifier):
     """Dependency classifiers"""
 
-    @typechecked
     def handle(self, dependency: str) -> None:
         requirement = Requirement(dependency)
         new_classifiers: set = set()

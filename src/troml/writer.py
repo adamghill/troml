@@ -2,10 +2,8 @@ from pathlib import Path
 
 from tomlkit import dumps, parse
 from tomlkit.items import Array, Trivia
-from typeguard import typechecked
 
 
-@typechecked
 def write(pyproject_path: Path, classifiers: list[str], multiline: bool = True) -> None:
     doc = parse(pyproject_path.read_text())
 
