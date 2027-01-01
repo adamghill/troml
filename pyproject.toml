@@ -28,7 +28,7 @@ dependencies = [
 
 [dependency-groups]
 dev = [
-    "pytest>=8.4.2",
+    "pytest>=9",
     "pytest-cov>=7.0.0",
     "ruff",
     "ty",
@@ -81,8 +81,16 @@ include = ["src"]
 [tool.ty.environment]
 python = ".venv"
 
-[tool.pytest.ini_options]
-addopts = "--quiet --failed-first -p no:warnings -m \"not slow\" --typeguard-packages=troml"
+[tool.pytest]
+addopts = [
+    "--quiet",
+    "--failed-first",
+    "-p",
+    "no:warnings",
+    "-m",
+    "not slow",
+    "--typeguard-packages=troml",
+]
 testpaths = [
     "tests"
 ]
