@@ -32,7 +32,7 @@ dev = [
     "pytest-cov>=7.0.0",
     "ruff",
     "ty",
-    "typeguard>=4.4.4",
+    "typeguard>=4.8",
 ]
 
 [project.scripts]
