@@ -2,7 +2,6 @@ from pathlib import Path
 from typing import Annotated
 
 import typer
-from typeguard import typechecked
 
 from troml.linter import lint
 from troml.loader import get_path
@@ -10,7 +9,6 @@ from troml.utils import echo_classifiers
 from troml.writer import write
 
 
-@typechecked
 def suggest(
     path: Annotated[Path, typer.Argument(help="The path of the pyproject.toml.")] = Path("."),
     fix: Annotated[bool, typer.Option(help="Automatically update classifiers.")] = False,

@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- Remove the `typeguard` dependency. Types are now only checked while troml's own tests run.
+
 ## 0.6.1
 
 - Fix license classifiers being removed when `project.license` is not a license expression, e.g. `license = { text = "MIT" }`.

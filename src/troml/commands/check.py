@@ -2,13 +2,11 @@ from pathlib import Path
 from typing import Annotated
 
 import typer
-from typeguard import typechecked
 
 from troml.linter import lint
 from troml.loader import get_path
 
 
-@typechecked
 def check(
     path: Annotated[Path, typer.Argument(help="The path of the pyproject.toml.")] = Path("."),
 ) -> None:

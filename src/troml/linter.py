@@ -6,7 +6,6 @@ from pathlib import Path
 import typer
 from packaging.requirements import Requirement
 from trove_classifiers import all_classifiers
-from typeguard import typechecked
 
 from troml.classifiers import (
     DependenciesClassifier,
@@ -36,7 +35,6 @@ class LintResult:
         return not (self.has_suggestions or self.outdated or self.invalid)
 
 
-@typechecked
 def lint(path: Path) -> LintResult:
     """Lint the classifiers of a library."""
 
@@ -59,7 +57,6 @@ def lint(path: Path) -> LintResult:
     )
 
 
-@typechecked
 def get_outdated_classifiers(classifiers: list[str], data: dict) -> list[str]:
     """Get classifiers for versions that none of the matching requirements support."""
 
@@ -101,7 +98,6 @@ VERSIONED_CLASSIFIERS = {
 }
 
 
-@typechecked
 def is_unknown_version(classifier: str) -> bool:
     """Whether only the version of a classifier is unknown, e.g. "Framework :: Django :: 99.0".
 
@@ -114,7 +110,6 @@ def is_unknown_version(classifier: str) -> bool:
     )
 
 
-@typechecked
 def get_invalid_classifiers(classifiers: list[str]) -> list[str]:
     """Get classifiers that do not exist."""
 

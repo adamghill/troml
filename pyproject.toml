@@ -23,7 +23,6 @@ dependencies = [
     "packaging>=25.0",
     "tomlkit>=0.13.3",
     "trove-classifiers>=2025.9.11.17",
-    "typeguard>=4.4.4",
     "typer>=0.17.4",
 ]
 
@@ -33,6 +32,7 @@ dev = [
     "pytest-cov>=7.0.0",
     "ruff",
     "ty",
+    "typeguard>=4.4.4",
 ]
 
 [project.scripts]
@@ -82,7 +82,7 @@ include = ["src"]
 python = ".venv"
 
 [tool.pytest.ini_options]
-addopts = "--quiet --failed-first -p no:warnings -m \"not slow\""
+addopts = "--quiet --failed-first -p no:warnings -m \"not slow\" --typeguard-packages=troml"
 testpaths = [
     "tests"
 ]

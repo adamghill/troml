@@ -293,7 +293,6 @@ dependencies = [
     { name = "packaging" },
     { name = "tomlkit" },
     { name = "trove-classifiers" },
-    { name = "typeguard" },
     { name = "typer" },
 ]
 
@@ -303,6 +302,7 @@ dev = [
     { name = "pytest-cov" },
     { name = "ruff" },
     { name = "ty" },
+    { name = "typeguard" },
 ]
 
 [package.metadata]
@@ -310,7 +310,6 @@ requires-dist = [
     { name = "packaging", specifier = ">=25.0" },
     { name = "tomlkit", specifier = ">=0.13.3" },
     { name = "trove-classifiers", specifier = ">=2025.9.11.17" },
-    { name = "typeguard", specifier = ">=4.4.4" },
     { name = "typer", specifier = ">=0.17.4" },
 ]
 
@@ -320,6 +319,7 @@ dev = [
     { name = "pytest-cov", specifier = ">=7.0.0" },
     { name = "ruff" },
     { name = "ty" },
+    { name = "typeguard", specifier = ">=4.4.4" },
 ]
 
 [[package]]

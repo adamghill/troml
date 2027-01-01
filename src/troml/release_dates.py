@@ -1,7 +1,6 @@
 from datetime import UTC, date, datetime
 
 from packaging.version import Version
-from typeguard import typechecked
 
 # Classifiers for a version can be published months before that version is released. Add new versions here once the
 # exact date is known:
@@ -21,7 +20,6 @@ RELEASE_DATES = {
 }
 
 
-@typechecked
 def is_released(name: str, version: str, today: date | None = None) -> bool:
     """Whether a major.minor version is released.
 
